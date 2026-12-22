@@ -1,0 +1,660 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { company } from '../site';
+
+const bandRed = ['Independent games', 'Made for fun', 'Pressed with care', 'Est. 2026'];
+const bandDark = ['Easy to pick up', 'Hard to put down', 'Original ideas', 'Made to be played'];
+
+const steps = [
+  { title: 'Design', text: 'Every game starts with an idea of our own.' },
+  { title: 'Build', text: 'We make and polish every game ourselves.' },
+  { title: 'Publish', text: 'We release our games and keep improving them.' },
+];
+
+const values = [
+  { title: 'Original ideas', text: 'We make the games we want to play, not copies of last year’s hits.', icon: 'spark' },
+  { title: 'Easy to pick up', text: 'Simple to start, with plenty of depth for those who want it.', icon: 'blocks' },
+  { title: 'Free to play', text: 'Our games are free to download and free to play.', icon: 'coin' },
+  { title: 'Fair to players', text: 'No tricks and no pressure. You play because it’s fun.', icon: 'check' },
+];
+---
+
+<Base
+  title="Inkblock — independent games studio"
+  description="Inkblock is an independent games studio."
+>
+  <section class="hero" data-hero>
+    <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
+      <h1 class="hero-title" data-split>
+        <span class="serif">Every game,</span>
+        <span class="big">Pressed</span>
+        <span class="big"><span class="outline">with</span> <span class="red">care.</span></span>
+      </h1>
+      <p class="lead">Inkblock is an independent games studio.</p>
+      <p class="hint" aria-hidden="true">
+        <span class="hint-dot"></span>
+        <span><span class="mouse">Click</span><span class="touch">Tap</span> anywhere to stamp</span>
+      </p>
+    </div>
+
+    <div class="badge" aria-hidden="true">
+      <svg class="badge-ring" viewBox="0 0 200 200">
+        <defs>
+          <path id="badge-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path>
+        </defs>
+        <text><textPath href="#badge-path" textLength="484" lengthAdjust="spacing">Independent games studio • Pressed with care • Est. {company.founded} •</textPath></text>
+      </svg>
+      <Logo class="badge-core" />
+    </div>
+  </section>
+
+  <div class="bands" aria-hidden="true">
+    <div class="band band-red">
+      <div class="band-track">
+        {[0, 1].map(() => <span>{bandRed.map((word) => <>{word}<i class="sep" /></>)}</span>)}
+      </div>
+    </div>
+    <div class="band band-dark">
+      <div class="band-track">
+        {[0, 1].map(() => <span>{bandDark.map((word) => <>{word}<i class="sep" /></>)}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div data-reveal>
+        <p class="eyebrow">What we do</p>
+        <h2>We make <em>games.</em></h2>
+        <p class="section-intro">
+          A small, independent studio. We come up with our own ideas, turn them into games, and publish them ourselves.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--d: ${i * 120}ms`}>
+              <div class="step">
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section manifesto">
+    <div class="wrap">
+      <p class="eyebrow">What we believe</p>
+      <p class="manifesto-text" data-words>
+        A good game takes a minute to learn, and <em>a long time to put down.</em> That’s the kind we make.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="eyebrow">How we work</p>
+        <h2>Made to <em>respect</em> your time.</h2>
+      </div>
+      <div class="values">
+        {
+          values.map((v, i) => (
+            <div data-reveal style={`--d: ${i * 100}ms`}>
+            <article class="value" data-spotlight>
+              <span class="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                {v.icon === 'spark' && (
+                  <>
+                    <rect x="3" y="3" width="42" height="42" rx="10" fill="none" stroke="#E5483A" stroke-width="3" />
+                    <path d="M24 11 L27 21 L37 24 L27 27 L24 37 L21 27 L11 24 L21 21 Z" fill="#F2BF3A" />
+                  </>
+                )}
+                {v.icon === 'blocks' && (
+                  <>
+                    <rect x="4" y="4" width="18" height="18" rx="4" fill="#3D74D6" />
+                    <rect x="26" y="4" width="18" height="18" rx="4" fill="#3FAE6C" />
+                    <rect x="4" y="26" width="18" height="18" rx="4" fill="#F2BF3A" />
+                    <rect x="26" y="26" width="18" height="18" rx="4" fill="none" stroke="#A99B89" stroke-width="2" stroke-dasharray="4 3" />
+                  </>
+                )}
+                {v.icon === 'coin' && (
+                  <>
+                    <circle cx="24" cy="24" r="20" fill="none" stroke="#F2BF3A" stroke-width="3" />
+                    <text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#F2BF3A" font-family="Arial Black, sans-serif">£0</text>
+                  </>
+                )}
+                {v.icon === 'check' && (
+                  <>
+                    <rect x="3" y="3" width="42" height="42" rx="10" fill="#E5483A" />
+                    <path d="M14 24.5 L21 31.5 L34 17" fill="none" stroke="#FBF7EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  </>
+                )}
+              </svg>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h2>Got an idea? <em>Let’s talk.</em></h2>
+        <a class="email-big" href={`mailto:${company.email}`}>{company.email} <span class="arrow" aria-hidden="true">→</span></a>
+        <p>Players, press and partners: we read every message.</p>
+        <Logo class="contact-seal" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { revealOnScroll, spotlight, splitLetters, wordsOnScroll } from '../scripts/effects';
+  import { stampField } from '../scripts/stamp-field';
+
+  splitLetters();
+  revealOnScroll();
+  wordsOnScroll();
+  spotlight();
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+  if (hero && canvas) stampField(hero, canvas, '.hero-title .ch, .lead, .hint');
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 100px;
+  }
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, var(--bg) 0, rgba(13, 10, 8, 0.85) 60px, rgba(13, 10, 8, 0) 150px),
+      radial-gradient(50% 70% at 20% 55%, rgba(13, 10, 8, 0.5) 0%, rgba(13, 10, 8, 0.3) 55%, rgba(13, 10, 8, 0) 100%),
+      radial-gradient(45% 55% at 88% 12%, rgba(229, 72, 58, 0.2), transparent 70%),
+      linear-gradient(to bottom, rgba(13, 10, 8, 0) 86%, var(--bg) 100%);
+  }
+  .hero-inner {
+    position: relative;
+  }
+  .hero-title {
+    margin: 22px 0 28px;
+    font-weight: 900;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+  }
+  .hero-title .serif {
+    display: block;
+    margin-bottom: 0.3em;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.7rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text-2);
+  }
+  .hero-title .big {
+    display: block;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(3.2rem, 11vw, 9.4rem);
+  }
+  .hero-title .red {
+    text-shadow: 0 0 48px rgba(229, 72, 58, 0.45);
+  }
+  .lead {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1.2rem;
+    color: var(--text-2);
+  }
+  .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 38px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hint-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--red);
+    animation: ping 1.8s ease-out infinite;
+  }
+  @keyframes ping {
+    from {
+      box-shadow: 0 0 0 0 rgba(229, 72, 58, 0.7);
+    }
+    to {
+      box-shadow: 0 0 0 14px rgba(229, 72, 58, 0);
+    }
+  }
+  .hint .touch {
+    display: none;
+  }
+  @media (hover: none) {
+    .hint .mouse {
+      display: none;
+    }
+    .hint .touch {
+      display: inline;
+    }
+  }
+
+  .badge {
+    position: absolute;
+    z-index: 1;
+    right: max(24px, calc((100% - var(--wrap)) / 2));
+    bottom: 56px;
+    width: 156px;
+    height: 156px;
+    display: grid;
+    place-items: center;
+    color: var(--text-2);
+    pointer-events: none;
+  }
+  .badge-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 20s linear infinite;
+  }
+  .badge-ring text {
+    fill: currentColor;
+    font: 700 12px var(--sans);
+    letter-spacing: 0.15em;
+  }
+  .badge :global(.badge-core) {
+    width: 60px;
+    height: 60px;
+    filter: drop-shadow(0 0 20px rgba(229, 72, 58, 0.55));
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ---------- Marquee bands ---------- */
+
+  .bands {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 0 72px;
+  }
+  .band {
+    display: flex;
+    width: 112%;
+    margin-left: -6%;
+    white-space: nowrap;
+    padding: 16px 0;
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 3.6vw, 2.8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .band-red {
+    position: relative;
+    z-index: 2;
+    transform: rotate(-2.5deg);
+    background: var(--red);
+    color: var(--bg);
+    box-shadow: 0 24px 60px -20px rgba(229, 72, 58, 0.6);
+  }
+  .band-dark {
+    transform: rotate(2deg);
+    margin-top: -14px;
+    background: var(--bg-3);
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(241, 232, 218, 0.6);
+  }
+  .band-track {
+    display: flex;
+    flex: none;
+    animation: marquee 30s linear infinite;
+  }
+  .band-dark .band-track {
+    animation-duration: 38s;
+    animation-direction: reverse;
+  }
+  .band-track > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding-right: 30px;
+  }
+  .sep {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 3px;
+    background: currentColor;
+    transform: rotate(14deg);
+  }
+  .band-dark .sep {
+    background: none;
+    box-shadow: inset 0 0 0 2px rgba(241, 232, 218, 0.6);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- What we do ---------- */
+
+  .about {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .steps {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 22px 22px;
+    border-radius: 20px;
+    background: rgba(255, 240, 220, 0.03);
+    border: 1px solid var(--line);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .step:hover {
+    border-color: rgba(229, 72, 58, 0.4);
+    background: rgba(229, 72, 58, 0.06);
+  }
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--red);
+    border-radius: 13px;
+    transform: rotate(-5deg);
+    color: var(--red-2);
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 900;
+  }
+  .steps h3 {
+    margin: 0 0 2px;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- What we believe ---------- */
+
+  .manifesto {
+    padding-top: 60px;
+  }
+  .manifesto-text {
+    margin: 22px 0 0;
+    max-width: 20ch;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.1rem, 5.6vw, 4.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .manifesto-text em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  html:not(.js) .manifesto-text em {
+    color: var(--red);
+  }
+
+  /* ---------- How we work ---------- */
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 50px;
+  }
+  .value {
+    position: relative;
+    overflow: hidden;
+    padding: 36px 28px 34px;
+    border-radius: 26px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    height: 100%;
+    transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
+  }
+  .value::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(229, 72, 58, 0.2), transparent 45%);
+    transition: opacity 0.35s ease;
+  }
+  .value:hover {
+    transform: translateY(-6px);
+    border-color: rgba(229, 72, 58, 0.4);
+  }
+  .value:hover::before {
+    opacity: 1;
+  }
+  .idx {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 3.4rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-2);
+  }
+  .value svg {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 22px;
+  }
+  .value h3 {
+    position: relative;
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .value p {
+    position: relative;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ---------- Contact ---------- */
+
+  .section-contact {
+    padding-bottom: 40px;
+  }
+  .contact-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(52px, 8vw, 110px) clamp(24px, 6vw, 80px);
+    border-radius: 34px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(110% 130% at 100% 0%, rgba(229, 72, 58, 0.34), transparent 52%),
+      linear-gradient(160deg, #1e1814, #110d0b);
+  }
+  .contact-card h2 {
+    font-size: clamp(2.6rem, 8vw, 6.4rem);
+    line-height: 0.92;
+    margin: 18px 0 34px;
+    max-width: 11ch;
+  }
+  .email-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--red);
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.5rem, 4.6vw, 3.2rem);
+    line-height: 1.15;
+    transition: color 0.25s ease;
+  }
+  .email-big .arrow {
+    font-style: normal;
+    transition: transform 0.35s var(--ease-back);
+  }
+  .email-big:hover {
+    color: var(--red-2);
+  }
+  .email-big:hover .arrow {
+    transform: translateX(10px);
+  }
+  .contact-card p {
+    margin: 26px 0 0;
+    color: var(--muted);
+  }
+  .contact-card :global(.contact-seal) {
+    position: absolute;
+    right: clamp(-40px, -2vw, -10px);
+    bottom: clamp(-50px, -3vw, -16px);
+    width: clamp(130px, 20vw, 230px);
+    height: auto;
+    pointer-events: none;
+    transform: rotate(-14deg);
+    filter: drop-shadow(0 20px 40px rgba(229, 72, 58, 0.35));
+  }
+  :global(.js) .contact-card :global(.contact-seal) {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.8);
+    transition: opacity 0.2s ease 0.4s, transform 0.45s var(--ease-back) 0.4s;
+  }
+  :global(.js) .contact-card:global(.is-in) :global(.contact-seal) {
+    opacity: 1;
+    transform: rotate(-14deg) scale(1);
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 1080px) {
+    .values {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 960px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  @media (max-width: 760px) {
+    .badge {
+      display: none;
+    }
+    .hero-shade {
+      background:
+        linear-gradient(to bottom, var(--bg) 0, rgba(13, 10, 8, 0.85) 60px, rgba(13, 10, 8, 0) 150px),
+        linear-gradient(rgba(13, 10, 8, 0.55), rgba(13, 10, 8, 0.55)),
+        radial-gradient(90% 60% at 30% 50%, rgba(13, 10, 8, 0.85), transparent 100%),
+        linear-gradient(to bottom, rgba(13, 10, 8, 0) 86%, var(--bg) 100%);
+    }
+  }
+  @media (max-width: 620px) {
+    .values {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero {
+      padding: 104px 0 72px;
+    }
+    .lead {
+      font-size: 1.08rem;
+    }
+    .bands {
+      padding: 36px 0 48px;
+    }
+    .step {
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 18px;
+    }
+    .step::before {
+      width: 48px;
+      height: 48px;
+    }
+    .contact-card {
+      padding-bottom: 150px;
+    }
+  }
+</style>

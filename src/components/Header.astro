@@ -1,0 +1,103 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  /** Solid background from the start (for text pages). */
+  solid?: boolean;
+}
+
+const { solid = false } = Astro.props;
+const path = Astro.url.pathname;
+
+// Add a games page here later, e.g. { href: '/games/', label: 'Games' }.
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/privacy/', label: 'Privacy' },
+];
+---
+
+<header class:list={['site-header', { solid }]} data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Inkblock home">
+      <Logo />
+      Inkblock
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .site-header.is-scrolled,
+  .site-header.solid {
+    background: rgba(13, 10, 8, 0.75);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 72px;
+  }
+  .brand :global(svg) {
+    filter: drop-shadow(0 0 14px rgba(229, 72, 58, 0.45));
+  }
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+  }
+  @media (max-width: 560px) {
+    nav a {
+      padding: 7px 10px;
+      font-size: 0.9rem;
+    }
+  }
+</style>

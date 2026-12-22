@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, hasRegistration } from '../site';
+
+const mail = `mailto:${company.email}`;
+---
+
+<Base
+  title="Privacy policy — Inkblock"
+  description="How Inkblock handles personal information in our games and on this website."
+  solidHeader
+>
+  <article class="wrap doc">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 21 December 2026</p>
+
+    <div class="summary">
+      <h2>The short version</h2>
+      <ul>
+        <li>Our games don’t ask for your name, email or any account.</li>
+        <li>Your game progress is saved on your own device. We never receive it.</li>
+        <li>
+          Our games are free and show optional video ads. Ads are provided by Google AdMob (in our Android apps) or by
+          TikTok (in our TikTok games). These partners collect some device information to show ads.
+        </li>
+        <li>In the UK and EEA you choose whether ads can be personalised, and you can change your mind at any time.</li>
+        <li>This website uses no cookies and no tracking.</li>
+      </ul>
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>
+      This policy explains how {company.legalName} (“Inkblock”, “we”, “us”) handles personal information in our games
+      and on this website. For the purposes of UK data protection law, we are the controller of the personal
+      information described here, except where we say a partner is responsible.
+    </p>
+    {
+      hasRegistration && (
+        <p class="company-details">
+          {`${company.legalName} is registered in ${company.registeredIn}, company number ${company.companyNumber}. Registered office: ${company.registeredOffice}.`}
+        </p>
+      )
+    }
+    <p>You can contact us about anything in this policy at <a href={mail}>{company.email}</a>.</p>
+
+    <h2>2. What this policy covers</h2>
+    <p>This policy covers the games we publish on Google Play and on TikTok, and the website at inkblock.uk.</p>
+
+    <h2>3. Information our games handle</h2>
+
+    <h3>Game progress</h3>
+    <p>
+      Your progress, such as the levels you have reached, your coins and your settings, is stored only on your device.
+      We do not receive it and cannot see it. Uninstalling the game, or clearing its data, deletes it.
+    </p>
+
+    <h3>Advertising</h3>
+    <p>
+      Our games are free to play and are paid for by optional rewarded video ads. You only see an ad when you choose to
+      watch one, for example to get a hint or extra ink.
+    </p>
+    <ul>
+      <li>
+        <strong>Android (Google Play):</strong> ads are provided by Google AdMob. To show, measure and limit ads, and to
+        prevent fraud, Google may collect information such as your device’s advertising ID, IP address, device type and
+        operating system, app information, and how you interact with ads. Google is responsible for this information
+        under its own policies. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information
+        from apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+      </li>
+      <li>
+        <strong>TikTok:</strong> when you play one of our games inside TikTok, ads are provided by TikTok, and TikTok
+        handles your information under the <a href="https://www.tiktok.com/legal/privacy-policy">TikTok Privacy Policy</a>.
+      </li>
+    </ul>
+
+    <h3>Your choices about ads</h3>
+    <p>
+      If you are in the UK or the European Economic Area, our Android games ask for your consent before ads can use your
+      information for personalisation. You can change your choice at any time from the privacy option in the game. If
+      you don’t consent, you may still see non-personalised or limited ads.
+    </p>
+    <p>
+      You can also reset or delete your advertising ID in your device settings (usually under Settings › Privacy › Ads,
+      or Settings › Google › Ads).
+    </p>
+
+    <h3>What we don’t collect</h3>
+    <p>
+      Our games do not ask for your name, email address, phone number, location, contacts or photos. They have no
+      accounts, no chat and no in-app purchases.
+    </p>
+
+    <h2>4. When you email us</h2>
+    <p>
+      If you email us, we use your email address and message to reply to you. We keep them only for as long as we need
+      to deal with your message and any follow-up, and we don’t add you to any mailing list.
+    </p>
+
+    <h2>5. This website</h2>
+    <p>
+      This website does not use cookies, analytics or any tracking. Like most websites, our hosting provider may keep
+      standard server logs, such as IP addresses and browser types, for a short time to keep the site secure and
+      working.
+    </p>
+
+    <h2>6. Our legal reasons for using information</h2>
+    <ul>
+      <li><strong>Consent:</strong> where the law requires it, for example for personalised advertising.</li>
+      <li>
+        <strong>Legitimate interests:</strong> to run our games and website, to fund our free games with ads, to prevent
+        fraud, and to reply to your messages.
+      </li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>
+      Our games are made for a general audience and are not directed at children under 13. We do not knowingly collect
+      personal information from children under 13. If you think a child has given us personal information, please
+      contact us and we will delete it.
+    </p>
+
+    <h2>8. International transfers</h2>
+    <p>
+      Our advertising partners, Google and TikTok, may process information outside the UK, including in the United
+      States. They are responsible for protecting it with appropriate safeguards under their own privacy policies.
+    </p>
+
+    <h2>9. Your rights</h2>
+    <p>Under UK data protection law you have the right to:</p>
+    <ul>
+      <li>ask for a copy of the personal information we hold about you;</li>
+      <li>ask us to correct or delete it;</li>
+      <li>object to, or ask us to restrict, how we use it;</li>
+      <li>withdraw your consent at any time, where we rely on consent.</li>
+    </ul>
+    <p>
+      Because we hold almost no personal information ourselves, most requests about advertising data are best sent to
+      Google or TikTok, using the links above. We are happy to help, so just <a href={mail}>email us</a>.
+    </p>
+    <p>
+      If you are unhappy with how we have handled your information, you can complain to the Information Commissioner’s
+      Office (ICO) at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.
+      We would appreciate the chance to put things right first.
+    </p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>If we change how our games or website use information, we will update this page and the date at the top.</p>
+  </article>
+</Base>
+
+<style>
+  .company-details {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .summary {
+    padding: 26px 30px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--line);
+  }
+  .summary h2 {
+    margin-top: 0;
+  }
+  .summary ul {
+    margin: 0;
+  }
+</style>
