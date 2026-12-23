@@ -3,7 +3,7 @@
 export const company = {
   name: 'Inkblock',
   legalName: 'Inkblock Ltd',
-  email: 'hello@inkblock.uk',
+  email: 'team@inkblock.uk',
   url: 'https://inkblock.uk',
   founded: 2026,
 
